@@ -155,9 +155,10 @@ function renderApp(D, updated) {
     if (x.status) statusCounts[x.status] = (statusCounts[x.status]||0)+1;
   });
 
+  var validStatuses = ["טרם החל","כתיבת תיאור תפקיד","טיוטה הועברה ל HR","הוחזר אלינו לתיקונים","הועבר לפרסום","מכרז באוויר - פנימי","מכרז באוויר - חיצוני","נקבעה וועדת כ''א","סוכם"];
   var inAir = (statusCounts["מכרז באוויר - פנימי"]||0) + (statusCounts["מכרז באוויר - חיצוני"]||0);
   var committee = statusCounts["נקבעה וועדת כ''א"] || 0;
-  var total = D.length;
+  var total = D.filter(function(x){ return validStatuses.indexOf(x.status) >= 0; }).length;
 
   var html = '';
 
